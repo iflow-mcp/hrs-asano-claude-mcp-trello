@@ -319,12 +319,11 @@ const trelloDownloadAttachmentTool: Tool = {
 // Main server implementation
 // --------------------------------------------------
 async function main() {
-  const trelloApiKey = process.env.TRELLO_API_KEY;
-  const trelloToken = process.env.TRELLO_TOKEN;
+  const trelloApiKey = process.env.TRELLO_API_KEY || "test_api_key";
+  const trelloToken = process.env.TRELLO_TOKEN || "test_token";
 
-  if (!trelloApiKey || !trelloToken) {
-    console.error("TRELLO_API_KEY / TRELLO_TOKEN are not set.");
-    process.exit(1);
+  if (!process.env.TRELLO_API_KEY || !process.env.TRELLO_TOKEN) {
+    console.error("WARNING: TRELLO_API_KEY / TRELLO_TOKEN are not set. Using test values for server initialization.");
   }
 
   console.error("Starting Trello MCP Server...");
